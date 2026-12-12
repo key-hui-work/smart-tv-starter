@@ -3,22 +3,26 @@
      https://webostv.developer.lge.com/develop/guides/overscan */
   --safe-area: 20px;
 
-  /* Neither guide publishes a contrast ratio. WCAG 2.2 non-text contrast is 3:1.
-     White on the stage background is above that. */
+  /* Samsung design principles: focus must be instantly distinct at 10 feet.
+     White on the near-black stage is above the WCAG 3:1 non-text floor. */
   --focus-ring-width: 4px;
   --focus-ring-color: #ffffff;
 
-  /* Neither the Samsung UX checklist nor the LG layout guide publishes a
-     minimum type size. 32px is the starter floor for a 10-foot 1080p UI. */
+  /* Samsung: legibility at about 3 meters. Neither guide publishes a pixel
+     minimum, so 32px stays the floor for every readable string. */
   --text-min: 32px;
+  --text-row: 36px;
+  --text-hero: 64px;
 
-  /* Neither guide publishes a hit target. 80px is the starter floor so a
-     Magic Remote pointer and a D-pad highlight share one control size. */
+  /* Pointer and D-pad share one target size. 80px is the starter floor. */
   --hit-target: 80px;
 
-  --stage-bg: #0b0d12;
-  --control-bg: #1c2430;
-  --dialog-bg: #121820;
+  --stage-bg: #141414;
+  --rail-bg: #000000;
+  --card-w: 300px;
+  --card-h: 168px;
+  --accent: #e50914;
+  --muted: #d0d0d0;
 }
 
 * {
@@ -34,6 +38,14 @@ body,
   overflow: hidden;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
 .viewport {
   width: 100vw;
   height: 100vh;
@@ -41,6 +53,7 @@ body,
 }
 
 .stage {
+  display: flex;
   width: 1920px;
   height: 1080px;
   transform-origin: top left;
@@ -48,36 +61,334 @@ body,
   color: #ffffff;
   font-family: sans-serif;
   font-size: var(--text-min);
-  padding: var(--safe-area);
+  overflow: hidden;
+}
+
+.sidenav {
+  width: 140px;
+  height: 1080px;
+  background: var(--rail-bg);
+  padding-top: var(--safe-area);
+  padding-bottom: var(--safe-area);
+  padding-left: 16px;
+  padding-right: 16px;
+  overflow: hidden;
+}
+
+.sidenav[data-open='true'],
+.sidenav:hover {
+  width: 340px;
+}
+
+.brand {
+  height: 64px;
+  margin-bottom: 28px;
+  color: var(--accent);
+  font-size: 36px;
+  line-height: 64px;
+}
+
+.nav-item {
+  display: block;
+  width: 100%;
+  min-height: var(--hit-target);
+  margin-bottom: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+  text-align: left;
+  background: transparent;
+}
+
+.nav-item .label {
+  display: none;
+}
+
+.sidenav[data-open='true'] .nav-item .label,
+.sidenav:hover .nav-item .label {
+  display: inline;
+}
+
+.sidenav[data-open='true'] .nav-item .mark,
+.sidenav:hover .nav-item .mark {
+  display: none;
+}
+
+.nav-item[data-current='true'] {
+  box-shadow: inset 6px 0 0 var(--accent);
+  background: #1a1a1a;
+}
+
+.who {
+  display: none;
+  margin-top: 36px;
+}
+
+.sidenav[data-open='true'] .who,
+.sidenav:hover .who {
+  display: block;
+}
+
+.who-name {
+  margin: 0;
+}
+
+.platform-name {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.main {
+  height: 1080px;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-top: var(--safe-area);
+  padding-right: 28px;
+  padding-left: 28px;
+  overflow: hidden;
+}
+
+.main[data-inert='true'] {
+  pointer-events: none;
+}
+
+.stack {
+  width: 100%;
+}
+
+.hero {
+  position: relative;
+  height: 460px;
+  margin-bottom: 28px;
+  padding: 36px;
+  overflow: hidden;
+}
+
+.hero-details {
+  height: 520px;
+}
+
+.hero-shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.2) 72%
+  );
+}
+
+.hero-copy {
+  position: relative;
+  width: 920px;
+}
+
+.eyebrow,
+.meta,
+.cast,
+.scroll-indicator,
+.notice {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.hero-title,
+.page-title {
+  margin: 0 0 12px;
+  font-size: var(--text-hero);
+  font-weight: normal;
+  line-height: 72px;
+}
+
+.synopsis {
+  max-height: 96px;
+  margin: 0 0 20px;
+  overflow: hidden;
 }
 
 .controls {
   display: flex;
-  margin-top: 48px;
 }
 
 .control {
-  min-width: var(--hit-target);
+  min-width: 180px;
   min-height: var(--hit-target);
-  margin-right: 24px;
-  padding: 16px 32px;
-  font: inherit;
-  color: inherit;
-  background: var(--control-bg);
-  border: 0;
+  margin-right: 20px;
+  padding-left: 28px;
+  padding-right: 28px;
+  background: #2a2a2a;
 }
 
-.control:focus {
+.control-primary {
+  background: #f2f2f2;
+  color: #141414;
+}
+
+.row {
+  margin-bottom: 28px;
+}
+
+.row-title {
+  margin: 0 0 12px;
+  font-size: var(--text-row);
+  font-weight: normal;
+}
+
+.scroller {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 8px;
+  overflow: hidden;
+}
+
+.track {
+  height: var(--card-h);
+  white-space: nowrap;
+}
+
+.card {
+  display: inline-block;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-right: 20px;
+  padding: 16px;
+  vertical-align: top;
+  text-align: left;
+  white-space: normal;
+}
+
+.card-title {
+  display: block;
+  max-height: 84px;
+  overflow: hidden;
+}
+
+.card-genre {
+  display: block;
+  margin-top: 8px;
+  color: #f5f5f5;
+}
+
+.scroll-indicator {
+  margin-top: 8px;
+}
+
+.page-title {
+  font-size: 56px;
+  line-height: 64px;
+}
+
+.genre-grid {
+  width: 100%;
+  font-size: 0;
+}
+
+.genre-tile {
+  display: inline-block;
+  width: 22%;
+  min-height: 112px;
+  margin-right: 3%;
+  margin-bottom: 24px;
+  padding-left: 20px;
+  font-size: var(--text-min);
+  line-height: 112px;
+  vertical-align: top;
+  text-align: left;
+  background: #222222;
+}
+
+.genre-tile[data-current='true'] {
+  box-shadow: inset 6px 0 0 var(--accent);
+}
+
+.episode {
+  width: 420px;
+  text-align: left;
+  padding-left: 20px;
+}
+
+.facts {
+  display: flex;
+  margin: 0 0 28px;
+}
+
+.facts div {
+  margin-right: 48px;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.player video {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  background: #000000;
+}
+
+.player-bar {
+  margin-top: 16px;
+}
+
+.player-bar .page-title {
+  font-size: 48px;
+  line-height: 56px;
+}
+
+.account-line {
+  margin: 0 0 12px;
+}
+
+.account-actions .control {
+  display: block;
+  width: 560px;
+  margin-bottom: 16px;
+  padding-left: 24px;
+  text-align: left;
+}
+
+.loading {
+  margin: 0;
+  padding-top: 420px;
+  padding-left: 80px;
+}
+
+.dialog-backdrop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.dialog {
+  width: 760px;
+  margin-top: 360px;
+  margin-left: 580px;
+  padding: 36px;
+  background: #121212;
+}
+
+.stage {
+  position: relative;
+}
+
+.control:focus,
+.nav-item:focus,
+.card:focus,
+.genre-tile:focus {
   outline: none;
 }
 
 [data-focused='true'] {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: 4px;
-}
-
-.dialog {
-  margin-top: 64px;
-  padding: 32px;
-  background: var(--dialog-bg);
 }

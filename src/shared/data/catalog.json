@@ -1,0 +1,237 @@
+{
+  "heroId": "night-ferry",
+  "genres": ["Action", "Drama", "Comedy", "Documentary", "Thriller", "Family"],
+  "account": {
+    "name": "Alex Kim",
+    "email": "alex@example.com",
+    "plan": "Premium",
+    "screens": 4,
+    "profiles": [
+      { "id": "alex", "name": "Alex" },
+      { "id": "kids", "name": "Kids" }
+    ]
+  },
+  "categories": [
+    {
+      "id": "trending",
+      "title": "Trending Now",
+      "titleIds": [
+        "night-ferry",
+        "glass-harbor",
+        "kilo-station",
+        "copper-line",
+        "velvet-alarm",
+        "ember-road",
+        "bright-circuit",
+        "red-meridian"
+      ]
+    },
+    {
+      "id": "continue",
+      "title": "Continue Watching",
+      "titleIds": [
+        "salt-orchard",
+        "low-tide",
+        "picnic-radio",
+        "paper-lanterns",
+        "north-annex"
+      ]
+    },
+    {
+      "id": "action",
+      "title": "Action",
+      "titleIds": [
+        "glass-harbor",
+        "copper-line",
+        "kilo-station",
+        "ember-road",
+        "velvet-alarm"
+      ]
+    },
+    {
+      "id": "drama",
+      "title": "Dramas",
+      "titleIds": ["night-ferry", "salt-orchard", "low-tide", "quiet-index"]
+    },
+    {
+      "id": "comedy",
+      "title": "Comedy",
+      "titleIds": ["paper-lanterns", "bright-circuit", "picnic-radio"]
+    },
+    {
+      "id": "docs",
+      "title": "Documentaries",
+      "titleIds": ["red-meridian", "north-annex", "quiet-index"]
+    }
+  ],
+  "titles": [
+    {
+      "id": "night-ferry",
+      "name": "Night Ferry",
+      "year": 2024,
+      "rating": "16+",
+      "duration": "2h 6m",
+      "genres": ["Drama", "Thriller"],
+      "synopsis": "A deckhand on the last winter crossing finds the passenger list does not match the people on board.",
+      "cast": ["Mina Cho", "Evan Brooks", "Sara Adel"],
+      "color": "#16344a",
+      "match": 97
+    },
+    {
+      "id": "glass-harbor",
+      "name": "Glass Harbor",
+      "year": 2023,
+      "rating": "13+",
+      "duration": "1h 54m",
+      "genres": ["Action"],
+      "synopsis": "Two pilots have one night to move a witness out of a city that has already locked its harbor.",
+      "cast": ["Jonah Hale", "Priya Raman"],
+      "color": "#0f3d3a",
+      "match": 91
+    },
+    {
+      "id": "paper-lanterns",
+      "name": "Paper Lanterns",
+      "year": 2022,
+      "rating": "7+",
+      "duration": "1h 42m",
+      "genres": ["Comedy", "Family"],
+      "synopsis": "A small-town festival collapses when the lantern maker's apprentice invites the whole county.",
+      "cast": ["June Park", "Leo Martins"],
+      "color": "#6b3a2a",
+      "match": 88
+    },
+    {
+      "id": "red-meridian",
+      "name": "Red Meridian",
+      "year": 2021,
+      "rating": "7+",
+      "duration": "1h 28m",
+      "genres": ["Documentary"],
+      "synopsis": "Cartographers retrace a disputed border using the notebooks of the survey team that never returned.",
+      "cast": ["Imani Cole"],
+      "color": "#5a2430",
+      "match": 84
+    },
+    {
+      "id": "copper-line",
+      "name": "Copper Line",
+      "year": 2024,
+      "rating": "16+",
+      "duration": "1h 59m",
+      "genres": ["Action", "Thriller"],
+      "synopsis": "An overnight train crew discovers the cargo they are guarding is the reason the signal lights went dark.",
+      "cast": ["Chris Adelayo", "Helen Zhou"],
+      "color": "#3d2a16",
+      "match": 93
+    },
+    {
+      "id": "salt-orchard",
+      "name": "Salt Orchard",
+      "year": 2020,
+      "rating": "13+",
+      "duration": "2h 1m",
+      "genres": ["Drama"],
+      "synopsis": "Three siblings return to a coastal farm the week the lease, and the weather, both run out.",
+      "cast": ["Nora Ellis", "Mark Ito", "Beth Calder"],
+      "color": "#243044",
+      "match": 90
+    },
+    {
+      "id": "kilo-station",
+      "name": "Kilo Station",
+      "year": 2025,
+      "rating": "13+",
+      "duration": "2h 12m",
+      "genres": ["Action"],
+      "synopsis": "A maintenance crew on a remote array has twelve hours before the next supply drop, and one pod that will not open.",
+      "cast": ["Alicia Nguyen", "Tom Berger"],
+      "color": "#1a2744",
+      "match": 95
+    },
+    {
+      "id": "bright-circuit",
+      "name": "Bright Circuit",
+      "year": 2023,
+      "rating": "13+",
+      "duration": "1h 38m",
+      "genres": ["Comedy"],
+      "synopsis": "A retired electrician enters a televised repair contest to pay for the community hall's new roof.",
+      "cast": ["Samir Shah", "Greta Holm"],
+      "color": "#3a2f62",
+      "match": 86
+    },
+    {
+      "id": "low-tide",
+      "name": "Low Tide",
+      "year": 2019,
+      "rating": "13+",
+      "duration": "1h 47m",
+      "genres": ["Drama"],
+      "synopsis": "A harbor archivist pieces together a missing summer from ferry tickets and unsent postcards.",
+      "cast": ["Elena Voss", "Paul Abebe"],
+      "color": "#1e3a34",
+      "match": 89
+    },
+    {
+      "id": "north-annex",
+      "name": "North Annex",
+      "year": 2024,
+      "rating": "7+",
+      "duration": "1h 33m",
+      "genres": ["Documentary"],
+      "synopsis": "Researchers open a polar field station that was sealed for forty years and read the logs left on the table.",
+      "cast": ["Dr. Ruth Keller"],
+      "color": "#2c3e50",
+      "match": 82
+    },
+    {
+      "id": "velvet-alarm",
+      "name": "Velvet Alarm",
+      "year": 2022,
+      "rating": "16+",
+      "duration": "1h 51m",
+      "genres": ["Thriller", "Action"],
+      "synopsis": "A hotel night manager realizes the fire alarm is being used to move guests, not to warn them.",
+      "cast": ["Camille Orth", "Diego Marquez"],
+      "color": "#4a1e3d",
+      "match": 92
+    },
+    {
+      "id": "picnic-radio",
+      "name": "Picnic Radio",
+      "year": 2021,
+      "rating": "7+",
+      "duration": "1h 36m",
+      "genres": ["Comedy", "Family"],
+      "synopsis": "A weekend DJ and her nephew try to keep a park radio station on the air through a thunderstorm.",
+      "cast": ["Hana Sato", "Owen Blake"],
+      "color": "#245c3a",
+      "match": 87
+    },
+    {
+      "id": "ember-road",
+      "name": "Ember Road",
+      "year": 2024,
+      "rating": "13+",
+      "duration": "2h 4m",
+      "genres": ["Action"],
+      "synopsis": "A convoy crossing a closed highway picks up a passenger who knows which bridges are still standing.",
+      "cast": ["Malik Reed", "Sofia Grant"],
+      "color": "#5c2e14",
+      "match": 90
+    },
+    {
+      "id": "quiet-index",
+      "name": "Quiet Index",
+      "year": 2018,
+      "rating": "7+",
+      "duration": "1h 22m",
+      "genres": ["Documentary", "Drama"],
+      "synopsis": "Librarians in three cities compare the books readers asked for during a year when the news would not slow down.",
+      "cast": ["Irene Cho"],
+      "color": "#30343a",
+      "match": 80
+    }
+  ]
+}

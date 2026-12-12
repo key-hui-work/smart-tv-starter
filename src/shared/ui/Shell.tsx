@@ -1,18 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { fetchCatalog, titleById, type Catalog } from '../data/api'
 import type { Platform, RemoteKey } from '../platform/types'
-import { reduceBack, type BackMode } from './back'
-import { moveFocus } from './focus'
+import { AccountPage } from './AccountPage'
+import { DetailsPage } from './DetailsPage'
+import { ExitDialog } from './ExitDialog'
+import type { Cursor } from './focus'
+import { GenresPage } from './GenresPage'
+import { HomePage } from './HomePage'
+import { PlayerPage } from './PlayerPage'
+import { SideNav } from './SideNav'
+import { applyRemote, initialState, type AppState } from './session'
 import './tokens.css'
-
-const STAGE_CONTROLS = [
-  { id: 'primary', label: 'Details' },
-  { id: 'secondary', label: 'About' },
-] as const
-
-const CONFIRM_CONTROLS = [
-  { id: 'stay', label: 'Stay' },
-  { id: 'exit', label: 'Exit' },
-] as const
 
 function keyName(platform: Platform, code: number): RemoteKey | undefined {
   const names = Object.keys(platform.keys) as RemoteKey[]
@@ -20,14 +18,31 @@ function keyName(platform: Platform, code: number): RemoteKey | undefined {
 }
 
 export function Shell({ platform }: { platform: Platform }) {
-  const [mode, setMode] = useState<BackMode>('stage')
-  const [focus, setFocus] = useState(0)
-  const [activated, setActivated] = useState<string | null>(null)
+  const [catalog, setCatalog] = useState<Catalog | null>(null)
+  const [state, setState] = useState<AppState>(() => initialState('alex'))
   const [scale, setScale] = useState(1)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  const togglePlayback = () => {
+    const node = videoRef.current
+    if (node === null) return
+    if (node.paused) void node.play()
+    else node.pause()
+  }
 
   useEffect(() => {
     platform.registerKeys()
   }, [platform])
+
+  useEffect(() => {
+    let live = true
+    void fetchCatalog().then((next) => {
+      if (live) setCatalog(next)
+    })
+    return () => {
+      live = false
+    }
+  }, [])
 
   useEffect(() => {
     const update = () => {
@@ -39,81 +54,119 @@ export function Shell({ platform }: { platform: Platform }) {
   }, [])
 
   useEffect(() => {
+    if (catalog === null) return
     const onKey = (event: KeyboardEvent) => {
       const name = keyName(platform, event.keyCode || event.which)
       if (name === undefined) return
       event.preventDefault()
-      if (name === 'back') {
-        const next = reduceBack(mode, 'back')
-        setMode(next.state)
-        setFocus(0)
+      if (state.nav.page === 'player' && name === 'enter') {
+        togglePlayback()
         return
       }
-      if (
-        name === 'left' ||
-        name === 'right' ||
-        name === 'up' ||
-        name === 'down'
-      ) {
-        setFocus((current) => moveFocus(current, 2, name))
-        return
-      }
-      const selected =
-        mode === 'stage' ? STAGE_CONTROLS[focus] : CONFIRM_CONTROLS[focus]
-      if (selected === undefined) return
-      if (mode === 'confirm') {
-        const next = reduceBack(mode, selected.id === 'stay' ? 'stay' : 'exit')
-        setMode(next.state)
-        setFocus(0)
-        if (next.shouldExit) platform.exit()
-        return
-      }
-      setActivated(selected.label)
+      const step = applyRemote(state, name, catalog)
+      setState(step.state)
+      if (step.exit) platform.exit()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [platform, mode, focus])
+  }, [catalog, platform, state])
+
+  const stageStyle = { transform: `scale(${scale})` }
+  if (catalog === null) {
+    return (
+      <div className="viewport">
+        <div className="stage" style={stageStyle}>
+          <p className="loading" data-loading>
+            Loading
+          </p>
+          <span data-platform-name>{platform.name}</span>
+        </div>
+      </div>
+    )
+  }
+
+  const hover = (cursor: Cursor) => {
+    if (state.nav.confirm && cursor.zone !== 'dialog') return
+    setState((current) => ({ ...current, cursor }))
+  }
+  const activate = (cursor: Cursor) => {
+    if (catalog === null) return
+    const step = applyRemote({ ...state, cursor }, 'enter', catalog)
+    setState(step.state)
+    if (step.exit) platform.exit()
+  }
+  const closePlayer = () => {
+    if (catalog === null) return
+    const step = applyRemote(state, 'back', catalog)
+    setState(step.state)
+  }
+  const playing = titleById(catalog, state.nav.titleId)
 
   return (
     <div className="viewport">
-      <div className="stage" style={{ transform: `scale(${scale})` }}>
-        <h1 data-platform-name>{platform.name}</h1>
-        {mode === 'stage' ? (
-          <div className="controls">
-            {STAGE_CONTROLS.map((control, index) => (
-              <button
-                key={control.id}
-                type="button"
-                className="control"
-                data-control={control.id}
-                data-focused={focus === index ? 'true' : 'false'}
-                onMouseOver={() => setFocus(index)}
-              >
-                {control.label}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="dialog" role="dialog" aria-label="Exit confirmation">
-            <p>Exit the app?</p>
-            <div className="controls">
-              {CONFIRM_CONTROLS.map((control, index) => (
-                <button
-                  key={control.id}
-                  type="button"
-                  className="control"
-                  data-control={control.id}
-                  data-focused={focus === index ? 'true' : 'false'}
-                  onMouseOver={() => setFocus(index)}
-                >
-                  {control.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-        {activated !== null && mode === 'stage' ? (
-          <p data-activated={activated}>Selected</p>
+      <div className="stage" style={stageStyle} data-page={state.nav.page}>
+        <SideNav
+          catalog={catalog}
+          state={state}
+          platformName={platform.name}
+          onHover={hover}
+          onActivate={activate}
+        />
+        <main
+          className="main"
+          data-inert={state.nav.confirm ? 'true' : 'false'}
+        >
+          {state.nav.page === 'home' ? (
+            <HomePage
+              catalog={catalog}
+              state={state}
+              onHover={hover}
+              onActivate={activate}
+            />
+          ) : null}
+          {state.nav.page === 'genres' ? (
+            <GenresPage
+              catalog={catalog}
+              state={state}
+              onHover={hover}
+              onActivate={activate}
+            />
+          ) : null}
+          {state.nav.page === 'details' ? (
+            <DetailsPage
+              catalog={catalog}
+              state={state}
+              onHover={hover}
+              onActivate={activate}
+            />
+          ) : null}
+          {state.nav.page === 'account' ? (
+            <AccountPage
+              catalog={catalog}
+              state={state}
+              onHover={hover}
+              onActivate={activate}
+            />
+          ) : null}
+          {state.nav.page === 'player' && playing !== undefined ? (
+            <PlayerPage
+              title={playing}
+              videoRef={videoRef}
+              onToggle={togglePlayback}
+              onClose={closePlayer}
+            />
+          ) : null}
+        </main>
+        {state.nav.confirm ? (
+          <ExitDialog
+            cursor={state.cursor}
+            onHover={(index) =>
+              hover({ zone: 'dialog', index, row: 0, col: 0 })
+            }
+            onActivate={(index) =>
+              activate({ zone: 'dialog', index, row: 0, col: 0 })
+            }
+          />
         ) : null}
       </div>
     </div>

@@ -1,6 +1,6 @@
 # smart-tv-starter
 
-One TypeScript React app, packaged as a Samsung Tizen `.wgt` and an LG webOS `.ipk`. The engine floor is Chrome 68 (2020 TVs). See [PLAN.md](PLAN.md).
+The home screen is a 10-foot streaming layout: a left menu, a hero banner, category rows, genres, a details page, and an account page. Play uses a CC0 sample clip, [Flower](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4), for every title. `src/shared/data/catalog.json` stands in for a remote catalog API. Samsung's TV design principles (10-foot type, four-way grid focus, a signed-in name, a visible loading state) and LG's 20px safe area set the layout floor. See [PLAN.md](PLAN.md).
 
 ```bash
 npm install

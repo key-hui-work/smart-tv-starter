@@ -39,28 +39,34 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.goto('/')
 })
 
-test('shell focus, Back, and exit', async ({ page }, testInfo) => {
+test('home focus, Back, and exit', async ({ page }, testInfo) => {
   const platform = testInfo.project.name === 'webos' ? 'webos' : 'tizen'
   const calls = () =>
     page.evaluate(() => (window as unknown as { __calls: string[][] }).__calls)
 
+  await expect(page.locator('[data-hero-title]')).toHaveText('Night Ferry')
   await expect(page.locator('[data-platform-name]')).toHaveText(
     platform === 'tizen' ? 'Tizen' : 'webOS',
   )
-  await expect(page.locator('[data-control="primary"]')).toHaveAttribute(
+  await expect(page.locator('[data-control="menu-home"]')).toHaveAttribute(
     'data-focused',
     'true',
   )
 
   await pressRemote(page, 'right', platform)
-  await expect(page.locator('[data-control="secondary"]')).toHaveAttribute(
+  await expect(page.locator('[data-control="hero-play"]')).toHaveAttribute(
+    'data-focused',
+    'true',
+  )
+  await pressRemote(page, 'right', platform)
+  await expect(page.locator('[data-control="hero-info"]')).toHaveAttribute(
     'data-focused',
     'true',
   )
 
   if (platform === 'webos') {
-    await page.locator('[data-control="primary"]').hover()
-    await expect(page.locator('[data-control="primary"]')).toHaveAttribute(
+    await page.locator('[data-control="menu-home"]').hover()
+    await expect(page.locator('[data-control="menu-home"]')).toHaveAttribute(
       'data-focused',
       'true',
     )
@@ -82,7 +88,6 @@ test('shell focus, Back, and exit', async ({ page }, testInfo) => {
     'data-focused',
     'true',
   )
-
   await pressRemote(page, 'right', platform)
   await expect(page.locator('[data-control="exit"]')).toHaveAttribute(
     'data-focused',
@@ -90,4 +95,57 @@ test('shell focus, Back, and exit', async ({ page }, testInfo) => {
   )
   await pressRemote(page, 'enter', platform)
   expect(await calls()).toEqual(expect.arrayContaining([['exit']]))
+})
+
+test('details, genres, and account', async ({ page }, testInfo) => {
+  const platform = testInfo.project.name === 'webos' ? 'webos' : 'tizen'
+  await expect(page.locator('[data-hero-title]')).toBeVisible()
+
+  await pressRemote(page, 'right', platform)
+  await pressRemote(page, 'right', platform)
+  await pressRemote(page, 'enter', platform)
+  await expect(page.locator('[data-page="details"]')).toBeVisible()
+  await expect(page.locator('[data-hero-title]')).toHaveText('Night Ferry')
+  await expect(page.locator('[data-row="similar"]')).toBeVisible()
+
+  await pressRemote(page, 'back', platform)
+  await expect(page.locator('[data-page="home"]')).toBeVisible()
+
+  await pressRemote(page, 'down', platform)
+  await pressRemote(page, 'enter', platform)
+  await expect(page.locator('[data-page="genres"]')).toBeVisible()
+  await expect(page.locator('[data-control="genre-Action"]')).toHaveAttribute(
+    'data-focused',
+    'true',
+  )
+  await pressRemote(page, 'enter', platform)
+  await expect(page.locator('[data-row="genre-row"]')).toBeVisible()
+
+  await pressRemote(page, 'back', platform)
+  await pressRemote(page, 'back', platform)
+  await expect(page.locator('[data-page="home"]')).toBeVisible()
+
+  await pressRemote(page, 'down', platform)
+  await pressRemote(page, 'down', platform)
+  await pressRemote(page, 'enter', platform)
+  await expect(page.locator('[data-page="account"]')).toBeVisible()
+  await expect(page.locator('[data-account-name]')).toHaveText('Alex Kim')
+})
+
+test('click opens details and plays the sample clip', async ({ page }) => {
+  await expect(page.locator('[data-hero-title]')).toBeVisible()
+  await page
+    .locator('[data-row="trending"] [data-control="card-glass-harbor"]')
+    .click()
+  await expect(page.locator('[data-page="details"]')).toBeVisible()
+  await expect(page.locator('[data-hero-title]')).toHaveText('Glass Harbor')
+  await expect(page.locator('[data-director]')).toHaveText('Studio North')
+  await expect(page.locator('[data-row="episodes"]')).toBeVisible()
+  await page.locator('[data-control="details-play"]').click()
+  await expect(page.locator('[data-page="player"] video')).toHaveAttribute(
+    'src',
+    /flower\.mp4/,
+  )
+  await page.locator('[data-control="player-close"]').click()
+  await expect(page.locator('[data-page="details"]')).toBeVisible()
 })
