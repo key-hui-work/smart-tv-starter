@@ -1,0 +1,83 @@
+:root {
+  /* LG overscan guide: 20px margin. Samsung publishes no stricter inset.
+     https://webostv.developer.lge.com/develop/guides/overscan */
+  --safe-area: 20px;
+
+  /* Neither guide publishes a contrast ratio. WCAG 2.2 non-text contrast is 3:1.
+     White on the stage background is above that. */
+  --focus-ring-width: 4px;
+  --focus-ring-color: #ffffff;
+
+  /* Neither the Samsung UX checklist nor the LG layout guide publishes a
+     minimum type size. 32px is the starter floor for a 10-foot 1080p UI. */
+  --text-min: 32px;
+
+  /* Neither guide publishes a hit target. 80px is the starter floor so a
+     Magic Remote pointer and a D-pad highlight share one control size. */
+  --hit-target: 80px;
+
+  --stage-bg: #0b0d12;
+  --control-bg: #1c2430;
+  --dialog-bg: #121820;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: #000000;
+  overflow: hidden;
+}
+
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.stage {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  background: var(--stage-bg);
+  color: #ffffff;
+  font-family: sans-serif;
+  font-size: var(--text-min);
+  padding: var(--safe-area);
+}
+
+.controls {
+  display: flex;
+  margin-top: 48px;
+}
+
+.control {
+  min-width: var(--hit-target);
+  min-height: var(--hit-target);
+  margin-right: 24px;
+  padding: 16px 32px;
+  font: inherit;
+  color: inherit;
+  background: var(--control-bg);
+  border: 0;
+}
+
+.control:focus {
+  outline: none;
+}
+
+[data-focused='true'] {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 4px;
+}
+
+.dialog {
+  margin-top: 64px;
+  padding: 32px;
+  background: var(--dialog-bg);
+}

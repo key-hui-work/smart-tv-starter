@@ -1,0 +1,45 @@
+{
+  "name": "smart-tv-starter",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev:tizen": "node scripts/dev.mjs tizen",
+    "dev:webos": "node scripts/dev.mjs webos",
+    "build:tizen": "node scripts/build.mjs tizen",
+    "build:webos": "node scripts/build.mjs webos",
+    "build": "node scripts/build.mjs tizen && node scripts/build.mjs webos",
+    "check:engine": "node scripts/check-engine.mjs",
+    "check:manifests": "node scripts/check-manifests.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "package:tizen": "node scripts/package.mjs tizen",
+    "package:webos": "node scripts/package.mjs webos",
+    "install:tizen": "node scripts/install.mjs tizen",
+    "install:webos": "node scripts/install.mjs webos"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "acorn": "^8.19.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.7.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

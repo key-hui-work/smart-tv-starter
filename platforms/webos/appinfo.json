@@ -1,0 +1,11 @@
+{
+  "id": "com.smarttv.starter",
+  "version": "@VERSION@",
+  "vendor": "smart-tv-starter",
+  "type": "web",
+  "main": "index.html",
+  "title": "Smart TV Starter",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "disableBackHistoryAPI": true
+}

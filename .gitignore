@@ -155,3 +155,14 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# TV packages and signing material
+*.wgt
+*.ipk
+*.p12
+*.crt
+author-signature.xml
+signature1.xml
+playwright-report/
+test-results/
+blob-report/
