@@ -41,11 +41,17 @@ function tvAssets(): Plugin {
       order: 'post',
       handler(html) {
         const scripts: string[] = []
-        const without = html.replace(/<script src="\.\/(?:polyfills|webOSTV)\.js"><\/script>\s*/g, (match) => {
-          scripts.push(match.trim())
-          return ''
-        })
-        const hoisted = scripts.length === 0 ? without : without.replace('<head>', `<head>\n    ${scripts.join('\n    ')}`)
+        const without = html.replace(
+          /<script src="\.\/(?:polyfills|webOSTV)\.js"><\/script>\s*/g,
+          (match) => {
+            scripts.push(match.trim())
+            return ''
+          },
+        )
+        const hoisted =
+          scripts.length === 0
+            ? without
+            : without.replace('<head>', `<head>\n    ${scripts.join('\n    ')}`)
         return hoisted.replaceAll(' crossorigin', '')
       },
     },
@@ -59,7 +65,10 @@ function tvAssets(): Plugin {
 const logger = createLogger()
 const warn = logger.warn.bind(logger)
 logger.warn = (message, options) => {
-  if (typeof message === 'string' && /cannot be transpiled|not supported by the target/i.test(message)) {
+  if (
+    typeof message === 'string' &&
+    /cannot be transpiled|not supported by the target/i.test(message)
+  ) {
     throw new Error(message)
   }
   warn(message, options)

@@ -5,10 +5,17 @@ import { webos } from '../../src/shared/platform/webos'
 
 const platforms = { tizen, webos }
 
-export async function pressRemote(page: Page, key: RemoteKey, platform: keyof typeof platforms) {
+export async function pressRemote(
+  page: Page,
+  key: RemoteKey,
+  platform: keyof typeof platforms,
+) {
   const keyCode = platforms[platform].keys[key]
   await page.evaluate((code) => {
-    const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true })
+    const event = new KeyboardEvent('keydown', {
+      bubbles: true,
+      cancelable: true,
+    })
     Object.defineProperty(event, 'keyCode', { get: () => code })
     Object.defineProperty(event, 'which', { get: () => code })
     window.dispatchEvent(event)

@@ -16,7 +16,10 @@ const outDir = path.resolve(`dist/${platform}`)
 mkdirSync(outDir, { recursive: true })
 
 if (platform === 'tizen') {
-  const xml = readFileSync('platforms/tizen/config.xml', 'utf8').replaceAll('@VERSION@', version)
+  const xml = readFileSync('platforms/tizen/config.xml', 'utf8').replaceAll(
+    '@VERSION@',
+    version,
+  )
   if (xml.includes('@VERSION@')) {
     console.error('Tizen config.xml is missing the @VERSION@ token')
     process.exit(1)
@@ -24,19 +27,33 @@ if (platform === 'tizen') {
   writeFileSync(path.join(outDir, 'config.xml'), xml)
   copyFileSync('platforms/tizen/icon.png', path.join(outDir, 'icon.png'))
 } else {
-  const json = readFileSync('platforms/webos/appinfo.json', 'utf8').replaceAll('@VERSION@', version)
+  const json = readFileSync('platforms/webos/appinfo.json', 'utf8').replaceAll(
+    '@VERSION@',
+    version,
+  )
   if (json.includes('@VERSION@')) {
     console.error('appinfo.json is missing the @VERSION@ token')
     process.exit(1)
   }
   writeFileSync(path.join(outDir, 'appinfo.json'), json)
   copyFileSync('platforms/webos/icon.png', path.join(outDir, 'icon.png'))
-  copyFileSync('platforms/webos/largeIcon.png', path.join(outDir, 'largeIcon.png'))
+  copyFileSync(
+    'platforms/webos/largeIcon.png',
+    path.join(outDir, 'largeIcon.png'),
+  )
   copyFileSync('platforms/webos/webOSTV.js', path.join(outDir, 'webOSTV.js'))
-  copyFileSync('platforms/webos/webOSTV.LICENSE', path.join(outDir, 'webOSTV.LICENSE'))
+  copyFileSync(
+    'platforms/webos/webOSTV.LICENSE',
+    path.join(outDir, 'webOSTV.LICENSE'),
+  )
 }
 
-for (const script of ['scripts/check-engine.mjs', 'scripts/check-manifests.mjs']) {
-  const checked = spawnSync(process.execPath, [script, platform], { stdio: 'inherit' })
+for (const script of [
+  'scripts/check-engine.mjs',
+  'scripts/check-manifests.mjs',
+]) {
+  const checked = spawnSync(process.execPath, [script, platform], {
+    stdio: 'inherit',
+  })
   if (checked.status !== 0) process.exit(checked.status ?? 1)
 }

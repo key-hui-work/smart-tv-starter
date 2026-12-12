@@ -5,7 +5,11 @@ import { readVersion, walkFiles } from './sdk.mjs'
 
 const requested = process.argv[2]
 const platforms =
-  requested === undefined ? ['tizen', 'webos'] : requested === 'tizen' || requested === 'webos' ? [requested] : null
+  requested === undefined
+    ? ['tizen', 'webos']
+    : requested === 'tizen' || requested === 'webos'
+      ? [requested]
+      : null
 if (platforms === null) {
   console.error('Expected platform: tizen or webos')
   process.exit(1)
@@ -26,7 +30,11 @@ function attr(source, name) {
 function pngSize(file) {
   const buf = readFileSync(file)
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
-  if (buf.length < 24 || !buf.subarray(0, 8).equals(signature) || buf.subarray(12, 16).toString('ascii') !== 'IHDR') {
+  if (
+    buf.length < 24 ||
+    !buf.subarray(0, 8).equals(signature) ||
+    buf.subarray(12, 16).toString('ascii') !== 'IHDR'
+  ) {
     fail(`${file} is not a PNG`)
     return { width: 0, height: 0 }
   }
@@ -42,15 +50,22 @@ function expectSize(file, width, height) {
 
 function bundledJs(platform) {
   return walkFiles(path.resolve(`dist/${platform}`), '.js')
-    .filter((file) => path.basename(file) !== 'webOSTV.js' && path.basename(file) !== 'polyfills.js')
+    .filter(
+      (file) =>
+        path.basename(file) !== 'webOSTV.js' &&
+        path.basename(file) !== 'polyfills.js',
+    )
     .map((file) => readFileSync(file, 'utf8'))
     .join('\n')
 }
 
 function checkHtml(platform, html) {
-  if (/(?:src|href)="\//.test(html)) fail(`${platform} index.html has an absolute asset path`)
-  if (!html.includes('src="./polyfills.js"')) fail(`${platform} index.html does not load ./polyfills.js`)
-  if (!html.includes('./assets/')) fail(`${platform} index.html does not reference ./assets/`)
+  if (/(?:src|href)="\//.test(html))
+    fail(`${platform} index.html has an absolute asset path`)
+  if (!html.includes('src="./polyfills.js"'))
+    fail(`${platform} index.html does not load ./polyfills.js`)
+  if (!html.includes('./assets/'))
+    fail(`${platform} index.html does not reference ./assets/`)
   if (platform === 'webos') {
     if (!html.includes('<script src="./webOSTV.js"></script>')) {
       fail('webOS index.html does not load webOSTV.js as a classic script')
@@ -67,13 +82,19 @@ if (platforms.includes('tizen')) {
   const packageId = attr(body, 'package')
   const appId = attr(body, 'id')
   const required = attr(body, 'required_version')
-  if (packageId !== 'stvstarter' || packageId.length !== 10) fail(`Tizen package id is "${packageId ?? ''}"`)
-  if (appId !== 'stvstarter.Starter') fail(`Tizen application id is "${appId ?? ''}"`)
+  if (packageId !== 'stvstarter' || packageId.length !== 10)
+    fail(`Tizen package id is "${packageId ?? ''}"`)
+  if (appId !== 'stvstarter.Starter')
+    fail(`Tizen application id is "${appId ?? ''}"`)
   if (required !== '5.5') fail(`Tizen required_version is "${required ?? ''}"`)
   const widget = xml.match(/<widget\b([^>]*)>/)
   const widgetVersion = widget === null ? undefined : attr(widget[1], 'version')
-  if (widgetVersion !== version) fail(`Tizen widget version is "${widgetVersion ?? ''}"`)
-  if (!xml.includes('<content src="index.html"/>') && !xml.includes('<content src="index.html"')) {
+  if (widgetVersion !== version)
+    fail(`Tizen widget version is "${widgetVersion ?? ''}"`)
+  if (
+    !xml.includes('<content src="index.html"/>') &&
+    !xml.includes('<content src="index.html"')
+  ) {
     fail('Tizen content src is not index.html')
   }
   if (!xml.includes('name="http://tizen.org/privilege/tv.inputdevice"')) {
@@ -83,17 +104,22 @@ if (platforms.includes('tizen')) {
   checkHtml('tizen', readFileSync('dist/tizen/index.html', 'utf8'))
   const js = bundledJs('tizen')
   if (js.includes('webOS')) fail('dist/tizen bundle contains webOS')
-  if (!js.includes('10009')) fail('dist/tizen bundle is missing the Tizen Back key')
-  if (!js.includes('registerKey')) fail('dist/tizen bundle is missing registerKey')
+  if (!js.includes('10009'))
+    fail('dist/tizen bundle is missing the Tizen Back key')
+  if (!js.includes('registerKey'))
+    fail('dist/tizen bundle is missing registerKey')
 }
 
 if (platforms.includes('webos')) {
   const info = JSON.parse(readFileSync('dist/webos/appinfo.json', 'utf8'))
   if (info.id !== 'com.smarttv.starter') fail(`webOS id is "${info.id}"`)
-  if (info.version !== version) fail('webOS version does not match package.json')
+  if (info.version !== version)
+    fail('webOS version does not match package.json')
   if (info.main !== 'index.html') fail('webOS main is not index.html')
-  if (info.disableBackHistoryAPI !== true) fail('disableBackHistoryAPI is not true')
-  if (info.icon !== 'icon.png' || info.largeIcon !== 'largeIcon.png') fail('webOS icon names are wrong')
+  if (info.disableBackHistoryAPI !== true)
+    fail('disableBackHistoryAPI is not true')
+  if (info.icon !== 'icon.png' || info.largeIcon !== 'largeIcon.png')
+    fail('webOS icon names are wrong')
   expectSize('dist/webos/icon.png', 80, 80)
   expectSize('dist/webos/largeIcon.png', 130, 130)
   const source = Object.fromEntries(
@@ -107,12 +133,15 @@ if (platforms.includes('webos')) {
   )
   const library = readFileSync('dist/webos/webOSTV.js')
   const hash = createHash('sha256').update(library).digest('hex')
-  if (hash !== source.sha256) fail('webOSTV.js sha256 does not match webOSTV.SOURCE')
-  if (!library.toString('utf8').includes(source.version)) fail('webOSTV.js does not contain the recorded version')
+  if (hash !== source.sha256)
+    fail('webOSTV.js sha256 does not match webOSTV.SOURCE')
+  if (!library.toString('utf8').includes(source.version))
+    fail('webOSTV.js does not contain the recorded version')
   checkHtml('webos', readFileSync('dist/webos/index.html', 'utf8'))
   const js = bundledJs('webos')
   if (js.includes('tizen.')) fail('dist/webos bundle contains tizen.')
-  if (!js.includes('461')) fail('dist/webos bundle is missing the webOS Back key')
+  if (!js.includes('461'))
+    fail('dist/webos bundle is missing the webOS Back key')
 }
 
 if (failures.length > 0) {

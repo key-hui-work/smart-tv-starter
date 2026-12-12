@@ -60,7 +60,9 @@ if (typeof String.prototype.replaceAll !== 'function') {
     value: function replaceAll(search, replace) {
       if (search instanceof RegExp) {
         if (!search.global) {
-          throw new TypeError('String.prototype.replaceAll called with a non-global RegExp')
+          throw new TypeError(
+            'String.prototype.replaceAll called with a non-global RegExp',
+          )
         }
         return String.prototype.replace.call(this, search, replace)
       }

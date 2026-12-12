@@ -17,9 +17,13 @@ describe('package ids', () => {
   })
 
   it('requires an x.y.z version and a webOS id that can be injected', () => {
-    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
+      version: string
+    }
     expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/)
-    const info = JSON.parse(readFileSync('platforms/webos/appinfo.json', 'utf8')) as {
+    const info = JSON.parse(
+      readFileSync('platforms/webos/appinfo.json', 'utf8'),
+    ) as {
       id: string
       version: string
       disableBackHistoryAPI: boolean
@@ -27,6 +31,8 @@ describe('package ids', () => {
     expect(info.id).toBe('com.smarttv.starter')
     expect(info.version).toBe('@VERSION@')
     expect(info.disableBackHistoryAPI).toBe(true)
-    expect(readFileSync('platforms/tizen/config.xml', 'utf8')).toContain('version="@VERSION@"')
+    expect(readFileSync('platforms/tizen/config.xml', 'utf8')).toContain(
+      'version="@VERSION@"',
+    )
   })
 })

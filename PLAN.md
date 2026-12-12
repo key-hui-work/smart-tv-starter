@@ -132,14 +132,14 @@ The stage shows the platform name and two focusable controls in a row, so direct
 
 Logic lives in `scripts/*.mjs`. `package.json` only forwards arguments.
 
-| Script | Behavior |
-| --- | --- |
-| `dev:tizen`, `dev:webos` | Vite dev for that entry |
+| Script                                | Behavior                                                                    |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| `dev:tizen`, `dev:webos`              | Vite dev for that entry                                                     |
 | `build:tizen`, `build:webos`, `build` | Production build, copy manifests, then `check:engine` and `check:manifests` |
-| `test` | Vitest |
-| `test:e2e` | Playwright, both platforms |
-| `package:tizen`, `package:webos` | `tizen package` / `ares-package` on `dist/<platform>` |
-| `install:tizen`, `install:webos` | Install the built package onto the named device |
+| `test`                                | Vitest                                                                      |
+| `test:e2e`                            | Playwright, both platforms                                                  |
+| `package:tizen`, `package:webos`      | `tizen package` / `ares-package` on `dist/<platform>`                       |
+| `install:tizen`, `install:webos`      | Install the built package onto the named device                             |
 
 `.env.example` lists `TV_PLATFORM`, `TIZEN_DEVICE`, `WEBOS_DEVICE`, and `TIZEN_SECURITY_PROFILE`. A missing `tizen` binary prints the Tizen Studio install steps. A missing `ares-package` or `ares-install` prints the webOS CLI install steps. Packaging and install are opt-in. CI does not run them.
 

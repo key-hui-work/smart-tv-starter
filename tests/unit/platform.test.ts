@@ -20,8 +20,22 @@ afterEach(() => {
 
 describe('platform key maps', () => {
   it('shares arrow and enter codes and differs on Back', () => {
-    expect(tizen.keys).toMatchObject({ left: 37, up: 38, right: 39, down: 40, enter: 13, back: 10009 })
-    expect(webos.keys).toMatchObject({ left: 37, up: 38, right: 39, down: 40, enter: 13, back: 461 })
+    expect(tizen.keys).toMatchObject({
+      left: 37,
+      up: 38,
+      right: 39,
+      down: 40,
+      enter: 13,
+      back: 10009,
+    })
+    expect(webos.keys).toMatchObject({
+      left: 37,
+      up: 38,
+      right: 39,
+      down: 40,
+      enter: 13,
+      back: 461,
+    })
     expect(tizen.name).toBe('Tizen')
     expect(webos.name).toBe('webOS')
   })
@@ -35,7 +49,9 @@ describe('platform key maps', () => {
     const calls: string[] = []
     ;(globalThis as TizenStub).tizen = {
       tvinputdevice: { registerKey: (key) => calls.push(`register:${key}`) },
-      application: { getCurrentApplication: () => ({ exit: () => calls.push('exit') }) },
+      application: {
+        getCurrentApplication: () => ({ exit: () => calls.push('exit') }),
+      },
     }
     tizen.registerKeys()
     tizen.exit()
@@ -49,7 +65,9 @@ describe('platform key maps', () => {
 
   it('exits through webOS.platformBack', () => {
     const calls: string[] = []
-    ;(globalThis as WebOSStub).webOS = { platformBack: () => calls.push('exit') }
+    ;(globalThis as WebOSStub).webOS = {
+      platformBack: () => calls.push('exit'),
+    }
     webos.exit()
     expect(calls).toEqual(['exit'])
   })

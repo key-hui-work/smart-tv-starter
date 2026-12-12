@@ -3,8 +3,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 
 export const URLS = {
-  tizenSdk: 'https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html',
-  tizenCert: 'https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/creating-certificates.html',
+  tizenSdk:
+    'https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html',
+  tizenCert:
+    'https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/creating-certificates.html',
   webosCli: 'https://webostv.developer.lge.com/develop/tools/cli-dev-guide',
 }
 

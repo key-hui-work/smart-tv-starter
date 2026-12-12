@@ -5,7 +5,11 @@ import { walkFiles } from './sdk.mjs'
 
 const requested = process.argv[2]
 const platforms =
-  requested === undefined ? ['tizen', 'webos'] : requested === 'tizen' || requested === 'webos' ? [requested] : null
+  requested === undefined
+    ? ['tizen', 'webos']
+    : requested === 'tizen' || requested === 'webos'
+      ? [requested]
+      : null
 if (platforms === null) {
   console.error('Expected platform: tizen or webos')
   process.exit(1)
@@ -32,7 +36,11 @@ function walk(node, visit) {
   for (const value of Object.values(node)) {
     if (Array.isArray(value)) {
       for (const item of value) walk(item, visit)
-    } else if (value !== null && typeof value === 'object' && typeof value.type === 'string') {
+    } else if (
+      value !== null &&
+      typeof value === 'object' &&
+      typeof value.type === 'string'
+    ) {
       walk(value, visit)
     }
   }
@@ -42,19 +50,29 @@ function checkJs(file) {
   const code = readFileSync(file, 'utf8')
   let ast
   try {
-    ast = parse(code, { ecmaVersion: 2022, sourceType: 'module', locations: true, allowHashBang: true })
+    ast = parse(code, {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      locations: true,
+      allowHashBang: true,
+    })
   } catch (error) {
-    failures.push(`${file}: ${error instanceof Error ? error.message : String(error)}`)
+    failures.push(
+      `${file}: ${error instanceof Error ? error.message : String(error)}`,
+    )
     return
   }
   const seen = new Set()
   walk(ast, (node) => {
     let reason = ''
     if (node.type === 'ChainExpression') reason = 'optional chaining'
-    else if (node.type === 'LogicalExpression' && node.operator === '??') reason = 'nullish coalescing'
+    else if (node.type === 'LogicalExpression' && node.operator === '??')
+      reason = 'nullish coalescing'
     else if (
       node.type === 'AssignmentExpression' &&
-      (node.operator === '??=' || node.operator === '||=' || node.operator === '&&=')
+      (node.operator === '??=' ||
+        node.operator === '||=' ||
+        node.operator === '&&=')
     ) {
       reason = 'logical assignment'
     } else if (
@@ -64,7 +82,11 @@ function checkJs(file) {
       node.type === 'ImportAttribute'
     ) {
       reason = node.type
-    } else if (node.type === 'Literal' && typeof node.raw === 'string' && /\d_\d/.test(node.raw)) {
+    } else if (
+      node.type === 'Literal' &&
+      typeof node.raw === 'string' &&
+      /\d_\d/.test(node.raw)
+    ) {
       reason = 'numeric separator'
     }
     if (reason === '') return

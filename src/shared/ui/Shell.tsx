@@ -49,11 +49,17 @@ export function Shell({ platform }: { platform: Platform }) {
         setFocus(0)
         return
       }
-      if (name === 'left' || name === 'right' || name === 'up' || name === 'down') {
+      if (
+        name === 'left' ||
+        name === 'right' ||
+        name === 'up' ||
+        name === 'down'
+      ) {
         setFocus((current) => moveFocus(current, 2, name))
         return
       }
-      const selected = mode === 'stage' ? STAGE_CONTROLS[focus] : CONFIRM_CONTROLS[focus]
+      const selected =
+        mode === 'stage' ? STAGE_CONTROLS[focus] : CONFIRM_CONTROLS[focus]
       if (selected === undefined) return
       if (mode === 'confirm') {
         const next = reduceBack(mode, selected.id === 'stay' ? 'stay' : 'exit')
@@ -106,7 +112,9 @@ export function Shell({ platform }: { platform: Platform }) {
             </div>
           </div>
         )}
-        {activated !== null && mode === 'stage' ? <p data-activated={activated}>Selected</p> : null}
+        {activated !== null && mode === 'stage' ? (
+          <p data-activated={activated}>Selected</p>
+        ) : null}
       </div>
     </div>
   )
